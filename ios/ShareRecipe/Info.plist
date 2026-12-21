@@ -14,10 +14,7 @@
                <array>
                </array>
             <key>NSExtensionActivationRule</key>
-            <dict>
-				<key>NSExtensionActivationSupportsFileWithMaxCount</key>
-				<integer>1</integer>
-            </dict>
+            <string>SUBQUERY (extensionItems, $extensionItem, SUBQUERY ($extensionItem.attachments, $attachment, ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "com.cunibongames.recipath.document").@count == $extensionItem.attachments.@count).@count == 1</string>
         </dict>
 		<key>NSExtensionMainStoryboard</key>
 		<string>MainInterface</string>
