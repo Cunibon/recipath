@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:recipath/application/recipe_tag_modifier/recipe_tag_modifier_notifier.dart';
 import 'package:recipath/application_constants.dart';
 import 'package:recipath/common.dart';
@@ -41,20 +41,24 @@ class RecipeOverviewScreen extends ConsumerWidget {
               style: TextTheme.of(context).titleLarge,
             ),
             actions: [
-              ShareRecipeButton(recipe: data.recipeData),
-              IconButton(
-                onPressed: () => context.goRelative(
-                  RecipeRoutes.recipeHistory.path,
-                  queryParameters: {idParameter: data.originalData.id},
-                ),
-                icon: Icon(Icons.cookie),
-              ),
-              IconButton(
-                onPressed: () => context.goRelative(
-                  RecipeRoutes.createRecipe.path,
-                  queryParameters: {idParameter: data.originalData.id},
-                ),
-                icon: Icon(Icons.edit),
+              MenuAnchor(
+                menuChildren: [
+                  ShareRecipeButton(recipe: data.recipeData),
+                  IconButton(
+                    onPressed: () => context.goRelative(
+                      RecipeRoutes.recipeHistory.path,
+                      queryParameters: {idParameter: data.originalData.id},
+                    ),
+                    icon: Icon(Icons.cookie),
+                  ),
+                  IconButton(
+                    onPressed: () => context.goRelative(
+                      RecipeRoutes.createRecipe.path,
+                      queryParameters: {idParameter: data.originalData.id},
+                    ),
+                    icon: Icon(Icons.edit),
+                  ),
+                ],
               ),
             ],
           ),

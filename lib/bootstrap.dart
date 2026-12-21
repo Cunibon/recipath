@@ -21,6 +21,7 @@ import 'package:recipath/drift/database.dart';
 import 'package:recipath/drift/database_notifier.dart';
 import 'package:recipath/helper/sentry_provider_observer.dart';
 import 'package:recipath/l10n/app_localizations.dart';
+import 'package:recipath/localization_delegates.dart';
 import 'package:recipath/providers/application_path_provider.dart';
 import 'package:recipath/providers/go_router.dart';
 import 'package:recipath/root_routes.dart';
@@ -147,10 +148,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       locale: AppLocalizations.supportedLocales.contains(locale)
           ? locale
           : Locale('en'),
-      localizationsDelegates: [
-        ...AppLocalizations.localizationsDelegates,
-        ...GlobalMaterialLocalizations.delegates,
-      ],
+      localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(goRouterProvider),
       theme: themeData,

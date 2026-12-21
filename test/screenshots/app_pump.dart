@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:golden_screenshot/golden_screenshot.dart';
 import 'package:recipath/l10n/app_localizations.dart';
+import 'package:recipath/localization_delegates.dart';
 import 'package:recipath/root_routes.dart';
 import 'package:recipath/widgets/providers/theme_data_notifier.dart';
 
@@ -80,10 +81,7 @@ MaterialApp recipathMaterialApp({
     routerConfig: router,
     theme: theme,
     locale: const Locale('en'),
-    localizationsDelegates: [
-      ...AppLocalizations.localizationsDelegates,
-      ...GlobalMaterialLocalizations.delegates,
-    ],
+    localizationsDelegates: appLocalizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     builder: device == null
         ? null

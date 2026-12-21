@@ -35,7 +35,7 @@ dependencies:
   path: ^1.9.1
   duration_picker: ^2.0.0
   fl_chart: ^1.0.0
-  flutter_zxing: ^3.1.1
+  flutter_zxing: ^4.2.0
   http: ^1.4.0
   url_launcher: ^6.3.2
   uuid: ^4.6.0
@@ -43,10 +43,10 @@ dependencies:
   logger: ^2.6.1
   flutter_image_compress: ^2.5.0
   dynamic_color: ^2.1.0
-  purchases_flutter: ^11.0.1
+  purchases_flutter: ^12.5.0
   flutter_launcher_icons: ^0.14.4
   package_info_plus: ^10.2.1
-  purchases_ui_flutter: ^11.0.1
+  purchases_ui_flutter: ^12.5.0
   flutter_colorpicker: ^1.1.0
   wakelock_plus: ^1.4.0
   flutter_local_notifications: ^23.0.1

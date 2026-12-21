@@ -23,6 +23,45 @@ class ScannerScreen extends ConsumerStatefulWidget {
 }
 
 class _ScannerScreenState extends ConsumerState<ScannerScreen> {
+  final _controller = ScannerController(
+    formats: {
+      BarcodeFormat.ean8,
+      BarcodeFormat.ean13,
+      BarcodeFormat.upcA,
+      BarcodeFormat.upcE,
+      BarcodeFormat.itf,
+      BarcodeFormat.dataBar,
+      BarcodeFormat.dataMatrix,
+      BarcodeFormat.qrCode,
+    },
+    scanWindow: const ScanWindow.full(),
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  String? gtinOf(Barcode barcode) {
+    final gtin = switch (barcode.content) {
+      Gs1Content(:final gtin) => gtin,
+      UrlContent(:final url) => digitalLinkGtin(url),
+      _ => barcode.text,
+    };
+    if (gtin != null && gtin.length == 14 && gtin.startsWith('0')) {
+      return gtin.substring(1);
+    }
+    return gtin;
+  }
+
+  String? digitalLinkGtin(Uri url) {
+    final segments = url.pathSegments;
+    final index = segments.indexOf('01');
+    if (index == -1 || index + 1 >= segments.length) return null;
+    return segments[index + 1];
+  }
+
   bool isValidGTIN(String barcode) {
     final clean = barcode.trim();
     if (!RegExp(r'^\d+$').hasMatch(clean)) return false;
@@ -155,22 +194,12 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
       ),
       body: Stack(
         children: [
-          ReaderWidget(
-            codeFormat:
-                Format.ean8 |
-                Format.ean13 |
-                Format.upca |
-                Format.upce |
-                Format.itf,
-            cropPercent: 0,
-            showScannerOverlay: false,
-            showFlashlight: false,
-            showToggleCamera: false,
-            showGallery: false,
-            scanDelay: const Duration(milliseconds: 100),
-            onScan: (code) async {
+          BarcodeScanner(
+            controller: _controller,
+            overlayBuilder: (_, _) => const SizedBox.shrink(),
+            onDetect: (capture) async {
               if (!ref.read(openFoodFactsMutation).isIdle) return;
-              final barcode = code.text;
+              final barcode = gtinOf(capture.barcode);
 
               if (barcode == null || !isValidGTIN(barcode)) {
                 return;
