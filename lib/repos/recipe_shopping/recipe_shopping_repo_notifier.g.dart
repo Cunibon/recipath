@@ -15,11 +15,11 @@ final recipeShoppingRepoProvider = RecipeShoppingRepoNotifierProvider._();
 final class RecipeShoppingRepoNotifierProvider
     extends
         $FunctionalProvider<
-          LocalRepo<RecipeShoppingData>,
-          LocalRepo<RecipeShoppingData>,
-          LocalRepo<RecipeShoppingData>
+          RecipeShoppingRepo,
+          RecipeShoppingRepo,
+          RecipeShoppingRepo
         >
-    with $Provider<LocalRepo<RecipeShoppingData>> {
+    with $Provider<RecipeShoppingRepo> {
   RecipeShoppingRepoNotifierProvider._()
     : super(
         from: null,
@@ -36,25 +36,23 @@ final class RecipeShoppingRepoNotifierProvider
 
   @$internal
   @override
-  $ProviderElement<LocalRepo<RecipeShoppingData>> $createElement(
+  $ProviderElement<RecipeShoppingRepo> $createElement(
     $ProviderPointer pointer,
   ) => $ProviderElement(pointer);
 
   @override
-  LocalRepo<RecipeShoppingData> create(Ref ref) {
+  RecipeShoppingRepo create(Ref ref) {
     return recipeShoppingRepoNotifier(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(LocalRepo<RecipeShoppingData> value) {
+  Override overrideWithValue(RecipeShoppingRepo value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<LocalRepo<RecipeShoppingData>>(
-        value,
-      ),
+      providerOverride: $SyncValueProvider<RecipeShoppingRepo>(value),
     );
   }
 }
 
 String _$recipeShoppingRepoNotifierHash() =>
-    r'4a50d0fc3a5559975e114346e9666a4858efeee4';
+    r'78811dcb91670cd10e41700216b431b6f7d9b1a5';

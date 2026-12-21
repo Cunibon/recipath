@@ -15,11 +15,11 @@ final appLocalizationsProvider = AppLocalizationsNotifierProvider._();
 final class AppLocalizationsNotifierProvider
     extends
         $FunctionalProvider<
-          AsyncValue<AppLocalizations>,
           AppLocalizations,
-          FutureOr<AppLocalizations>
+          AppLocalizations,
+          AppLocalizations
         >
-    with $FutureModifier<AppLocalizations>, $FutureProvider<AppLocalizations> {
+    with $Provider<AppLocalizations> {
   AppLocalizationsNotifierProvider._()
     : super(
         from: null,
@@ -36,15 +36,22 @@ final class AppLocalizationsNotifierProvider
 
   @$internal
   @override
-  $FutureProviderElement<AppLocalizations> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
+  $ProviderElement<AppLocalizations> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
-  FutureOr<AppLocalizations> create(Ref ref) {
+  AppLocalizations create(Ref ref) {
     return appLocalizationsNotifier(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AppLocalizations value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AppLocalizations>(value),
+    );
   }
 }
 
 String _$appLocalizationsNotifierHash() =>
-    r'2f88f228084f30132f70b68b9cc5a02fe917262c';
+    r'21bae893a77a744b578ef4f8357431000fe7e632';

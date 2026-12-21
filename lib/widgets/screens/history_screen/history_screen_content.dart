@@ -16,33 +16,43 @@ class HistoryScreenContent extends StatelessWidget {
 
     return CustomScrollView(
       slivers: [
-        for (var cluster in entries)
-          SliverMainAxisGroup(
+        SliverPadding(
+          padding: edgeInsetsWithBottomPadding(context: context),
+          sliver: SliverMainAxisGroup(
             slivers: [
-              PinnedHeaderSliver(
-                child: ColoredBox(
-                  color: ColorScheme.of(context).surface,
-                  child: Column(
-                    crossAxisAlignment: .start,
-                    children: [
-                      SizedBox(height: 8),
-                      Text(dateFormat.format(cluster.key), style: dateTheme),
-                      Divider(),
-                    ],
-                  ),
+              for (var cluster in entries)
+                SliverMainAxisGroup(
+                  slivers: [
+                    PinnedHeaderSliver(
+                      child: ColoredBox(
+                        color: ColorScheme.of(context).surface,
+                        child: Column(
+                          crossAxisAlignment: .start,
+                          children: [
+                            SizedBox(height: 8),
+                            Text(
+                              dateFormat.format(cluster.key),
+                              style: dateTheme,
+                            ),
+                            Divider(),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (context, index) => HistoryRecipeItem(
+                          data: cluster.value[index],
+                          groceryMap: data.groceryMap,
+                        ),
+                        childCount: cluster.value.length,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) => HistoryRecipeItem(
-                    data: cluster.value[index],
-                    groceryMap: data.groceryMap,
-                  ),
-                  childCount: cluster.value.length,
-                ),
-              ),
             ],
           ),
+        ),
       ],
     );
   }

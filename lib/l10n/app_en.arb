@@ -91,6 +91,7 @@
     "dashboard": "Dashboard",
     "cookingHistory": "Cooking history",
     "shoppingHistory": "Shopping history",
+    "versionHistory": "Version history",
     "settings": "Settings",
     "recipeUsage": "Recipe usage",
     "groceryUsage": "Grocery usage",
@@ -311,5 +312,67 @@
     "quickFilterCluster": "Group by tag",
     "quickFilterUnused": "Only show unused groceries",
     "quickFilterAvailable": "Only show items in storage",
-    "quickFilterShopping": "Only show items on the shopping list"
+    "quickFilterShopping": "Only show items on the shopping list",
+    "titleChanged": "Title changed",
+    "servingsChanged": "Servings changed",
+    "imageChanged": "Image changed",
+    "stepAdded": "Step {number} added",
+    "@stepAdded": {
+        "placeholders": {
+            "number": {
+                "type": "int"
+            }
+        }
+    },
+    "stepRemoved": "Step {number} removed",
+    "@stepRemoved": {
+        "placeholders": {
+            "number": {
+                "type": "int"
+            }
+        }
+    },
+    "stepDescriptionChanged": "Step {number}: description changed",
+    "@stepDescriptionChanged": {
+        "placeholders": {
+            "number": {
+                "type": "int"
+            }
+        }
+    },
+    "stepDurationChanged": "Step {number}: duration changed",
+    "@stepDurationChanged": {
+        "placeholders": {
+            "number": {
+                "type": "int"
+            }
+        }
+    },
+    "ingredientAdded": "Step {number}: ingredient added",
+    "@ingredientAdded": {
+        "placeholders": {
+            "number": {
+                "type": "int"
+            }
+        }
+    },
+    "ingredientRemoved": "Step {number}: ingredient removed",
+    "@ingredientRemoved": {
+        "placeholders": {
+            "number": {
+                "type": "int"
+            }
+        }
+    },
+    "ingredientAmountChanged": "Step {number}: amount changed",
+    "@ingredientAmountChanged": {
+        "placeholders": {
+            "number": {
+                "type": "int"
+            }
+        }
+    },
+    "noVisibleChanges": "No visible changes",
+    "showMore": "Show more",
+    "showLess": "Show less"
 }

@@ -243,21 +243,24 @@ void main() {
       );
     });
 
-    test('identifies the app without a version when none is provided', () async {
-      final client = MockClient((request) async {
+    test(
+      'identifies the app without a version when none is provided',
+      () async {
+        final client = MockClient((request) async {
+          expect(
+            request.headers['user-agent'],
+            'ReciPath (https://github.com/Cunibon/recipath)',
+          );
+
+          return http.Response(jsonEncode({'status': 1}), 200);
+        });
+
         expect(
-          request.headers['user-agent'],
-          'ReciPath (https://github.com/Cunibon/recipath)',
+          await validate(client: client, serviceAppVersion: ''),
+          OpenFoodFactsCredentialsStatus.valid,
         );
-
-        return http.Response(jsonEncode({'status': 1}), 200);
-      });
-
-      expect(
-        await validate(client: client, serviceAppVersion: ''),
-        OpenFoodFactsCredentialsStatus.valid,
-      );
-    });
+      },
+    );
 
     test('rejects credentials that are not signed in', () async {
       final client = MockClient(

@@ -5,5 +5,5 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'app_localizations_notifier.g.dart';
 
 @riverpod
-Future<AppLocalizations> appLocalizationsNotifier(Ref ref) =>
-    AppLocalizations.delegate.load(ref.watch(localeProvider));
+AppLocalizations appLocalizationsNotifier(Ref ref) =>
+    lookupAppLocalizations(ref.watch(localeProvider));

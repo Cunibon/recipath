@@ -41,22 +41,40 @@ class RecipeOverviewScreen extends ConsumerWidget {
               style: TextTheme.of(context).titleLarge,
             ),
             actions: [
+              ShareRecipeButton(recipe: data.recipeData),
+              IconButton(
+                onPressed: () => context.goRelative(
+                  RecipeRoutes.createRecipe.path,
+                  queryParameters: {idParameter: data.originalData.id},
+                ),
+                icon: Icon(Icons.edit),
+              ),
               MenuAnchor(
+                builder: (context, controller, child) => IconButton(
+                  onPressed: () => controller.isOpen
+                      ? controller.close()
+                      : controller.open(),
+                  icon: const Icon(Icons.more_vert),
+                  tooltip: MaterialLocalizations.of(context).showMenuTooltip,
+                ),
                 menuChildren: [
-                  ShareRecipeButton(recipe: data.recipeData),
-                  IconButton(
-                    onPressed: () => context.goRelative(
-                      RecipeRoutes.recipeHistory.path,
-                      queryParameters: {idParameter: data.originalData.id},
-                    ),
-                    icon: Icon(Icons.cookie),
+                  MenuItemButton(
+                    leadingIcon: const Icon(Icons.cookie),
+                    onPressed: () =>
+                        context.goRelative(RecipeRoutes.cookingHistory.path),
+                    child: Text(localization.cookingHistory),
                   ),
-                  IconButton(
-                    onPressed: () => context.goRelative(
-                      RecipeRoutes.createRecipe.path,
-                      queryParameters: {idParameter: data.originalData.id},
-                    ),
-                    icon: Icon(Icons.edit),
+                  MenuItemButton(
+                    leadingIcon: const Icon(Icons.receipt_long),
+                    onPressed: () =>
+                        context.goRelative(RecipeRoutes.shoppingHistory.path),
+                    child: Text(localization.shoppingHistory),
+                  ),
+                  MenuItemButton(
+                    leadingIcon: const Icon(Icons.history),
+                    onPressed: () =>
+                        context.goRelative(RecipeRoutes.versionHistory.path),
+                    child: Text(localization.versionHistory),
                   ),
                 ],
               ),

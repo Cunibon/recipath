@@ -501,6 +501,12 @@ abstract class AppLocalizations {
   /// **'Shopping history'**
   String get shoppingHistory;
 
+  /// No description provided for @versionHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Version history'**
+  String get versionHistory;
+
   /// No description provided for @settings.
   ///
   /// In en, this message translates to:
@@ -1520,6 +1526,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only show items on the shopping list'**
   String get quickFilterShopping;
+
+  /// No description provided for @titleChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Title changed'**
+  String get titleChanged;
+
+  /// No description provided for @servingsChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Servings changed'**
+  String get servingsChanged;
+
+  /// No description provided for @imageChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Image changed'**
+  String get imageChanged;
+
+  /// No description provided for @stepAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number} added'**
+  String stepAdded(int number);
+
+  /// No description provided for @stepRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number} removed'**
+  String stepRemoved(int number);
+
+  /// No description provided for @stepDescriptionChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}: description changed'**
+  String stepDescriptionChanged(int number);
+
+  /// No description provided for @stepDurationChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}: duration changed'**
+  String stepDurationChanged(int number);
+
+  /// No description provided for @ingredientAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}: ingredient added'**
+  String ingredientAdded(int number);
+
+  /// No description provided for @ingredientRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}: ingredient removed'**
+  String ingredientRemoved(int number);
+
+  /// No description provided for @ingredientAmountChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}: amount changed'**
+  String ingredientAmountChanged(int number);
+
+  /// No description provided for @noVisibleChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'No visible changes'**
+  String get noVisibleChanges;
+
+  /// No description provided for @showMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get showMore;
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
 }
 
 class _AppLocalizationsDelegate

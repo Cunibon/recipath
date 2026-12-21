@@ -67,6 +67,7 @@
     "dashboard": "Panel",
     "cookingHistory": "Historial de cocina",
     "shoppingHistory": "Historial de compras",
+    "versionHistory": "Historial de versiones",
     "settings": "Ajustes",
     "recipeUsage": "Uso de recetas",
     "groceryUsage": "Uso de alimentos",
@@ -236,5 +237,18 @@
     "quickFilterCluster": "Agrupar por etiqueta",
     "quickFilterUnused": "Mostrar solo alimentos no utilizados",
     "quickFilterAvailable": "Mostrar solo artículos en almacenamiento",
-    "quickFilterShopping": "Mostrar solo artículos de la lista de compras"
+    "quickFilterShopping": "Mostrar solo artículos de la lista de compras",
+    "titleChanged": "Título cambiado",
+    "servingsChanged": "Porciones cambiadas",
+    "imageChanged": "Imagen cambiada",
+    "stepAdded": "Paso {number} añadido",
+    "stepRemoved": "Paso {number} eliminado",
+    "stepDescriptionChanged": "Paso {number}: descripción cambiada",
+    "stepDurationChanged": "Paso {number}: duración cambiada",
+    "ingredientAdded": "Paso {number}: ingrediente añadido",
+    "ingredientRemoved": "Paso {number}: ingrediente eliminado",
+    "ingredientAmountChanged": "Paso {number}: cantidad cambiada",
+    "noVisibleChanges": "Sin cambios visibles",
+    "showMore": "Mostrar más",
+    "showLess": "Mostrar menos"
 }

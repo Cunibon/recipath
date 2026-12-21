@@ -229,6 +229,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shoppingHistory => 'Historial de compras';
 
   @override
+  String get versionHistory => 'Historial de versiones';
+
+  @override
   String get settings => 'Ajustes';
 
   @override
@@ -787,4 +790,57 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get quickFilterShopping =>
       'Mostrar solo artículos de la lista de compras';
+
+  @override
+  String get titleChanged => 'Título cambiado';
+
+  @override
+  String get servingsChanged => 'Porciones cambiadas';
+
+  @override
+  String get imageChanged => 'Imagen cambiada';
+
+  @override
+  String stepAdded(int number) {
+    return 'Paso $number añadido';
+  }
+
+  @override
+  String stepRemoved(int number) {
+    return 'Paso $number eliminado';
+  }
+
+  @override
+  String stepDescriptionChanged(int number) {
+    return 'Paso $number: descripción cambiada';
+  }
+
+  @override
+  String stepDurationChanged(int number) {
+    return 'Paso $number: duración cambiada';
+  }
+
+  @override
+  String ingredientAdded(int number) {
+    return 'Paso $number: ingrediente añadido';
+  }
+
+  @override
+  String ingredientRemoved(int number) {
+    return 'Paso $number: ingrediente eliminado';
+  }
+
+  @override
+  String ingredientAmountChanged(int number) {
+    return 'Paso $number: cantidad cambiada';
+  }
+
+  @override
+  String get noVisibleChanges => 'Sin cambios visibles';
+
+  @override
+  String get showMore => 'Mostrar más';
+
+  @override
+  String get showLess => 'Mostrar menos';
 }

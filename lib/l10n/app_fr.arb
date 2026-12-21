@@ -67,6 +67,7 @@
     "dashboard": "Tableau de bord",
     "cookingHistory": "Historique de cuisine",
     "shoppingHistory": "Historique des achats",
+    "versionHistory": "Historique des versions",
     "settings": "Paramètres",
     "recipeUsage": "Utilisation de la recette",
     "groceryUsage": "Utilisation des aliments",
@@ -236,5 +237,18 @@
     "quickFilterCluster": "Grouper par étiquette",
     "quickFilterUnused": "Afficher uniquement les aliments non utilisés",
     "quickFilterAvailable": "Afficher uniquement les articles stockés",
-    "quickFilterShopping": "Afficher uniquement les articles de la liste de courses"
+    "quickFilterShopping": "Afficher uniquement les articles de la liste de courses",
+    "titleChanged": "Titre modifié",
+    "servingsChanged": "Portions modifiées",
+    "imageChanged": "Image modifiée",
+    "stepAdded": "Étape {number} ajoutée",
+    "stepRemoved": "Étape {number} supprimée",
+    "stepDescriptionChanged": "Étape {number} : description modifiée",
+    "stepDurationChanged": "Étape {number} : durée modifiée",
+    "ingredientAdded": "Étape {number} : ingrédient ajouté",
+    "ingredientRemoved": "Étape {number} : ingrédient supprimé",
+    "ingredientAmountChanged": "Étape {number} : quantité modifiée",
+    "noVisibleChanges": "Aucune modification visible",
+    "showMore": "Afficher plus",
+    "showLess": "Afficher moins"
 }

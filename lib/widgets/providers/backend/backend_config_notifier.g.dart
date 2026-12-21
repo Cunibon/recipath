@@ -34,7 +34,7 @@ final class BackendConfigNotifierProvider
 }
 
 String _$backendConfigNotifierHash() =>
-    r'e7375fa5903adeab0dad3361f305cc45b83888f2';
+    r'cfbdde975fc00236d74bd319df2b80d389cf1a04';
 
 abstract class _$BackendConfigNotifier
     extends $AsyncNotifier<BackendConfigData?> {

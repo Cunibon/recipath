@@ -54,7 +54,7 @@ final exportRecipeAction = BoundAction((tsx) async {
   final jsonBytes = utf8.encode(jsonEncode(allData));
   final xfile = XFile.fromData(jsonBytes, mimeType: "application/json");
 
-  final localization = await tsx.get(appLocalizationsProvider.future);
+  final localization = tsx.get(appLocalizationsProvider);
 
   late String title;
 

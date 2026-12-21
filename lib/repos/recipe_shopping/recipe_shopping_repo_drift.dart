@@ -1,10 +1,11 @@
 import 'package:drift/drift.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
+import 'package:recipath/application_constants.dart';
 import 'package:recipath/data/recipe_shopping_data/recipe_shopping_data.dart';
 import 'package:recipath/drift/database.dart';
-import 'package:recipath/repos/abstract/local_repo.dart';
+import 'package:recipath/repos/recipe_shopping/recipe_shopping_repo.dart';
 
-class RecipeShoppingRepoDrift extends LocalRepo<RecipeShoppingData> {
+class RecipeShoppingRepoDrift extends RecipeShoppingRepo {
   RecipeShoppingRepoDrift(super.db);
 
   @override
@@ -52,6 +53,40 @@ class RecipeShoppingRepoDrift extends LocalRepo<RecipeShoppingData> {
         for (final row in rows) row.id: RecipeShoppingData.fromTableData(row),
       }.lock;
     });
+  }
+
+  @override
+  Future<IMap<String, RecipeShoppingData>> getForId(String recipeId) async {
+    final result = await db
+        .customSelect(
+          '''
+    WITH RECURSIVE recipe_lineage AS (
+      SELECT id, parent
+      FROM ${db.recipeTable.actualTableName}
+      WHERE id = ?
+
+      UNION ALL
+
+      SELECT r.id, r.parent
+      FROM ${db.recipeTable.actualTableName} r
+      JOIN recipe_lineage rl ON rl.parent = r.id
+    )
+    SELECT rs.*
+    FROM ${table.actualTableName} rs
+    JOIN recipe_lineage rl ON rs.${table.recipeId.name} = rl.id
+    ORDER BY rs.${table.date.name} DESC
+    ''',
+          variables: [Variable<String>(recipeId)],
+          readsFrom: {table, db.recipeTable},
+        )
+        .get();
+
+    return {
+      for (final row in result)
+        row.read<String>('id'): RecipeShoppingData.fromTableData(
+          RecipeShoppingTableData.fromJson({...row.data, uploadedKey: true}),
+        ),
+    }.lock;
   }
 
   @override

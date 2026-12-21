@@ -230,6 +230,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shoppingHistory => 'Historique des achats';
 
   @override
+  String get versionHistory => 'Historique des versions';
+
+  @override
   String get settings => 'Paramètres';
 
   @override
@@ -790,4 +793,57 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get quickFilterShopping =>
       'Afficher uniquement les articles de la liste de courses';
+
+  @override
+  String get titleChanged => 'Titre modifié';
+
+  @override
+  String get servingsChanged => 'Portions modifiées';
+
+  @override
+  String get imageChanged => 'Image modifiée';
+
+  @override
+  String stepAdded(int number) {
+    return 'Étape $number ajoutée';
+  }
+
+  @override
+  String stepRemoved(int number) {
+    return 'Étape $number supprimée';
+  }
+
+  @override
+  String stepDescriptionChanged(int number) {
+    return 'Étape $number : description modifiée';
+  }
+
+  @override
+  String stepDurationChanged(int number) {
+    return 'Étape $number : durée modifiée';
+  }
+
+  @override
+  String ingredientAdded(int number) {
+    return 'Étape $number : ingrédient ajouté';
+  }
+
+  @override
+  String ingredientRemoved(int number) {
+    return 'Étape $number : ingrédient supprimé';
+  }
+
+  @override
+  String ingredientAmountChanged(int number) {
+    return 'Étape $number : quantité modifiée';
+  }
+
+  @override
+  String get noVisibleChanges => 'Aucune modification visible';
+
+  @override
+  String get showMore => 'Afficher plus';
+
+  @override
+  String get showLess => 'Afficher moins';
 }

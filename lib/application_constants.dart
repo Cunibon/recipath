@@ -36,3 +36,5 @@ const String recipeIdKey = "recipeId";
 
 const String uploadedKey = "uploaded";
 const String deletedKey = "deleted";
+
+const int maxCollapsedTextLength = 200;

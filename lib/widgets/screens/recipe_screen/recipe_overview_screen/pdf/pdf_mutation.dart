@@ -28,7 +28,7 @@ abstract class PdfMutation {
       image = tsx.get(localFileProvider(recipe.imageName!));
     }
 
-    final localization = await tsx.get(appLocalizationsProvider.future);
+    final localization = tsx.get(appLocalizationsProvider);
 
     final groceriesAsync = await tsx.get(groceryProvider.future);
     final doubleNumberFormat = tsx.get(doubleNumberFormatProvider);
