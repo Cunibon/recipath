@@ -1557,35 +1557,35 @@ abstract class AppLocalizations {
   /// **'Step {number} removed'**
   String stepRemoved(int number);
 
-  /// No description provided for @stepDescriptionChanged.
+  /// No description provided for @descriptionChanged.
   ///
   /// In en, this message translates to:
-  /// **'Step {number}: description changed'**
-  String stepDescriptionChanged(int number);
+  /// **'Description changed'**
+  String get descriptionChanged;
 
-  /// No description provided for @stepDurationChanged.
+  /// No description provided for @durationChanged.
   ///
   /// In en, this message translates to:
-  /// **'Step {number}: duration changed'**
-  String stepDurationChanged(int number);
+  /// **'Duration changed'**
+  String get durationChanged;
 
   /// No description provided for @ingredientAdded.
   ///
   /// In en, this message translates to:
-  /// **'Step {number}: ingredient added'**
-  String ingredientAdded(int number);
+  /// **'Ingredient added'**
+  String get ingredientAdded;
 
   /// No description provided for @ingredientRemoved.
   ///
   /// In en, this message translates to:
-  /// **'Step {number}: ingredient removed'**
-  String ingredientRemoved(int number);
+  /// **'Ingredient removed'**
+  String get ingredientRemoved;
 
-  /// No description provided for @ingredientAmountChanged.
+  /// No description provided for @amountChanged.
   ///
   /// In en, this message translates to:
-  /// **'Step {number}: amount changed'**
-  String ingredientAmountChanged(int number);
+  /// **'Amount changed'**
+  String get amountChanged;
 
   /// No description provided for @noVisibleChanges.
   ///

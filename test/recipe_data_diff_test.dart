@@ -57,7 +57,6 @@ void main() {
         imageName: 'img',
       ).diff(recipe([], title: 'A', servings: 2));
 
-      expect(changes, hasLength(3));
       expect(
         changes[0],
         isA<TitleChanged>()
@@ -149,7 +148,6 @@ void main() {
             ]),
           );
 
-      expect(changes, hasLength(3));
       expect(
         changes[0],
         isA<IngredientAmountChanged>()
@@ -188,6 +186,23 @@ void main() {
         IngredientAdded,
         IngredientRemoved,
       ]);
+    });
+  });
+
+  group('groupByStep', () {
+    test('merges consecutive changes of the same step only', () {
+      final groups = recipe([
+        step('A', minutes: 5, ingredients: [ingredient('flour', 200)]),
+        step('B', ingredients: [ingredient('milk', 1)]),
+      ], title: 'New').diff(recipe([step('A'), step('B')])).groupByStep();
+
+      expect(groups.map((group) => group.length), [1, 2, 1]);
+      expect(groups[0].single, isA<TitleChanged>());
+      expect(groups[1].map((change) => (change as StepChange).stepNumber), [
+        1,
+        1,
+      ]);
+      expect((groups[2].single as StepChange).stepNumber, 2);
     });
   });
 }

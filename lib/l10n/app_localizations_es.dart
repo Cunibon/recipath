@@ -811,29 +811,19 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String stepDescriptionChanged(int number) {
-    return 'Paso $number: descripción cambiada';
-  }
+  String get descriptionChanged => 'Descripción cambiada';
 
   @override
-  String stepDurationChanged(int number) {
-    return 'Paso $number: duración cambiada';
-  }
+  String get durationChanged => 'Duración cambiada';
 
   @override
-  String ingredientAdded(int number) {
-    return 'Paso $number: ingrediente añadido';
-  }
+  String get ingredientAdded => 'Ingrediente añadido';
 
   @override
-  String ingredientRemoved(int number) {
-    return 'Paso $number: ingrediente eliminado';
-  }
+  String get ingredientRemoved => 'Ingrediente eliminado';
 
   @override
-  String ingredientAmountChanged(int number) {
-    return 'Paso $number: cantidad cambiada';
-  }
+  String get amountChanged => 'Cantidad cambiada';
 
   @override
   String get noVisibleChanges => 'Sin cambios visibles';

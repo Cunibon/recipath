@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:recipath/application_constants.dart';
 import 'package:recipath/data/grocery_data/grocery_data.dart';
+import 'package:recipath/data/recipe_data/recipe_change.dart';
 import 'package:recipath/l10n/app_localizations.dart';
 import 'package:recipath/root_routes.dart';
 import 'package:recipath/widgets/generic/expandable_text.dart';
@@ -12,6 +13,7 @@ import 'package:recipath/widgets/screens/recipe_screen/dialogs/make_copy_dialog.
 import 'package:recipath/widgets/screens/recipe_screen/providers/save_recipe_copy_mutation.dart';
 import 'package:recipath/widgets/screens/recipe_screen/recipe_overview_screen/version_history_screen/data/recipe_version_data.dart';
 import 'package:recipath/widgets/screens/recipe_screen/recipe_overview_screen/version_history_screen/recipe_change_item.dart';
+import 'package:recipath/widgets/screens/recipe_screen/recipe_overview_screen/version_history_screen/recipe_step_change_group.dart';
 
 class RecipeVersionItem extends ConsumerWidget {
   const RecipeVersionItem({
@@ -93,9 +95,19 @@ class RecipeVersionItem extends ConsumerWidget {
                       Divider(),
                       Text(localization.noVisibleChanges),
                     ],
-                    for (final change in changes) ...[
+                    for (final group in changes.groupByStep()) ...[
                       Divider(),
-                      RecipeChangeItem(change: change, groceryMap: groceryMap),
+                      if (group.first case StepChange(:final stepNumber))
+                        RecipeStepChangeGroup(
+                          stepNumber: stepNumber,
+                          changes: group,
+                          groceryMap: groceryMap,
+                        )
+                      else
+                        RecipeChangeItem(
+                          change: group.single,
+                          groceryMap: groceryMap,
+                        ),
                     ],
                   ],
           ),

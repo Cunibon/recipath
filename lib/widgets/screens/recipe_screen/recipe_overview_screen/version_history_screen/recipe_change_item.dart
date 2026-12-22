@@ -57,50 +57,45 @@ class RecipeChangeItem extends ConsumerWidget {
           doubleNumberFormat: doubleNumberFormat,
         ),
       ),
-      StepDescriptionChanged(:final stepNumber, :final before, :final after) =>
-        RecipeChangeEntry(
-          title: localization.stepDescriptionChanged(stepNumber),
-          before: before,
-          after: after,
+      StepDescriptionChanged(:final before, :final after) => RecipeChangeEntry(
+        title: localization.descriptionChanged,
+        before: before,
+        after: after,
+      ),
+      StepDurationChanged(:final before, :final after) => RecipeChangeEntry(
+        title: localization.durationChanged,
+        before: formatOptional(before, suffix: "min"),
+        after: formatOptional(after, suffix: "min"),
+      ),
+      IngredientAdded(:final ingredient) => RecipeChangeEntry(
+        title: localization.ingredientAdded,
+        after: ingredient.toReadable(
+          grocery: groceryMap[ingredient.groceryId]!,
+          unitLocalized: unitLocalized,
+          doubleNumberFormat: doubleNumberFormat,
         ),
-      StepDurationChanged(:final stepNumber, :final before, :final after) =>
-        RecipeChangeEntry(
-          title: localization.stepDurationChanged(stepNumber),
-          before: formatOptional(before, suffix: "min"),
-          after: formatOptional(after, suffix: "min"),
+      ),
+      IngredientRemoved(:final ingredient) => RecipeChangeEntry(
+        title: localization.ingredientRemoved,
+        before: ingredient.toReadable(
+          grocery: groceryMap[ingredient.groceryId]!,
+          unitLocalized: unitLocalized,
+          doubleNumberFormat: doubleNumberFormat,
         ),
-      IngredientAdded(:final stepNumber, :final ingredient) =>
-        RecipeChangeEntry(
-          title: localization.ingredientAdded(stepNumber),
-          after: ingredient.toReadable(
-            grocery: groceryMap[ingredient.groceryId]!,
-            unitLocalized: unitLocalized,
-            doubleNumberFormat: doubleNumberFormat,
-          ),
+      ),
+      IngredientAmountChanged(:final before, :final after) => RecipeChangeEntry(
+        title: localization.amountChanged,
+        before: before.toReadable(
+          grocery: groceryMap[before.groceryId]!,
+          unitLocalized: unitLocalized,
+          doubleNumberFormat: doubleNumberFormat,
         ),
-      IngredientRemoved(:final stepNumber, :final ingredient) =>
-        RecipeChangeEntry(
-          title: localization.ingredientRemoved(stepNumber),
-          before: ingredient.toReadable(
-            grocery: groceryMap[ingredient.groceryId]!,
-            unitLocalized: unitLocalized,
-            doubleNumberFormat: doubleNumberFormat,
-          ),
+        after: after.toReadable(
+          grocery: groceryMap[after.groceryId]!,
+          unitLocalized: unitLocalized,
+          doubleNumberFormat: doubleNumberFormat,
         ),
-      IngredientAmountChanged(:final stepNumber, :final before, :final after) =>
-        RecipeChangeEntry(
-          title: localization.ingredientAmountChanged(stepNumber),
-          before: before.toReadable(
-            grocery: groceryMap[before.groceryId]!,
-            unitLocalized: unitLocalized,
-            doubleNumberFormat: doubleNumberFormat,
-          ),
-          after: after.toReadable(
-            grocery: groceryMap[after.groceryId]!,
-            unitLocalized: unitLocalized,
-            doubleNumberFormat: doubleNumberFormat,
-          ),
-        ),
+      ),
     };
   }
 }

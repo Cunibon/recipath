@@ -5,6 +5,12 @@ sealed class RecipeChange {
   const RecipeChange();
 }
 
+sealed class StepChange extends RecipeChange {
+  const StepChange({required this.stepNumber});
+
+  final int stepNumber;
+}
+
 class TitleChanged extends RecipeChange {
   const TitleChanged({required this.before, required this.after});
 
@@ -37,52 +43,70 @@ class StepRemoved extends RecipeChange {
   final RecipeStepData step;
 }
 
-class StepDescriptionChanged extends RecipeChange {
+class StepDescriptionChanged extends StepChange {
   const StepDescriptionChanged({
-    required this.stepNumber,
+    required super.stepNumber,
     required this.before,
     required this.after,
   });
 
-  final int stepNumber;
   final String before;
   final String after;
 }
 
-class StepDurationChanged extends RecipeChange {
+class StepDurationChanged extends StepChange {
   const StepDurationChanged({
-    required this.stepNumber,
+    required super.stepNumber,
     required this.before,
     required this.after,
   });
 
-  final int stepNumber;
   final int? before;
   final int? after;
 }
 
-class IngredientAdded extends RecipeChange {
-  const IngredientAdded({required this.stepNumber, required this.ingredient});
+class IngredientAdded extends StepChange {
+  const IngredientAdded({required super.stepNumber, required this.ingredient});
 
-  final int stepNumber;
   final IngredientData ingredient;
 }
 
-class IngredientRemoved extends RecipeChange {
-  const IngredientRemoved({required this.stepNumber, required this.ingredient});
+class IngredientRemoved extends StepChange {
+  const IngredientRemoved({
+    required super.stepNumber,
+    required this.ingredient,
+  });
 
-  final int stepNumber;
   final IngredientData ingredient;
 }
 
-class IngredientAmountChanged extends RecipeChange {
+class IngredientAmountChanged extends StepChange {
   const IngredientAmountChanged({
-    required this.stepNumber,
+    required super.stepNumber,
     required this.before,
     required this.after,
   });
 
-  final int stepNumber;
   final IngredientData before;
   final IngredientData after;
+}
+
+extension RecipeChangeGrouping on Iterable<RecipeChange> {
+  List<List<RecipeChange>> groupByStep() {
+    final groups = <List<RecipeChange>>[];
+
+    for (final change in this) {
+      final previous = groups.lastOrNull?.last;
+
+      if (change is StepChange &&
+          previous is StepChange &&
+          previous.stepNumber == change.stepNumber) {
+        groups.last.add(change);
+      } else {
+        groups.add([change]);
+      }
+    }
+
+    return groups;
+  }
 }

@@ -810,29 +810,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String stepDescriptionChanged(int number) {
-    return 'Schritt $number: Beschreibung geändert';
-  }
+  String get descriptionChanged => 'Beschreibung geändert';
 
   @override
-  String stepDurationChanged(int number) {
-    return 'Schritt $number: Dauer geändert';
-  }
+  String get durationChanged => 'Dauer geändert';
 
   @override
-  String ingredientAdded(int number) {
-    return 'Schritt $number: Zutat hinzugefügt';
-  }
+  String get ingredientAdded => 'Zutat hinzugefügt';
 
   @override
-  String ingredientRemoved(int number) {
-    return 'Schritt $number: Zutat entfernt';
-  }
+  String get ingredientRemoved => 'Zutat entfernt';
 
   @override
-  String ingredientAmountChanged(int number) {
-    return 'Schritt $number: Menge geändert';
-  }
+  String get amountChanged => 'Menge geändert';
 
   @override
   String get noVisibleChanges => 'Keine sichtbaren Änderungen';

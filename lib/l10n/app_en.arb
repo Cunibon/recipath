@@ -332,46 +332,11 @@
             }
         }
     },
-    "stepDescriptionChanged": "Step {number}: description changed",
-    "@stepDescriptionChanged": {
-        "placeholders": {
-            "number": {
-                "type": "int"
-            }
-        }
-    },
-    "stepDurationChanged": "Step {number}: duration changed",
-    "@stepDurationChanged": {
-        "placeholders": {
-            "number": {
-                "type": "int"
-            }
-        }
-    },
-    "ingredientAdded": "Step {number}: ingredient added",
-    "@ingredientAdded": {
-        "placeholders": {
-            "number": {
-                "type": "int"
-            }
-        }
-    },
-    "ingredientRemoved": "Step {number}: ingredient removed",
-    "@ingredientRemoved": {
-        "placeholders": {
-            "number": {
-                "type": "int"
-            }
-        }
-    },
-    "ingredientAmountChanged": "Step {number}: amount changed",
-    "@ingredientAmountChanged": {
-        "placeholders": {
-            "number": {
-                "type": "int"
-            }
-        }
-    },
+    "descriptionChanged": "Description changed",
+    "durationChanged": "Duration changed",
+    "ingredientAdded": "Ingredient added",
+    "ingredientRemoved": "Ingredient removed",
+    "amountChanged": "Amount changed",
     "noVisibleChanges": "No visible changes",
     "showMore": "Show more",
     "showLess": "Show less"
