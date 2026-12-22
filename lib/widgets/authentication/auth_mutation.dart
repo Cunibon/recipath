@@ -1,7 +1,7 @@
 import 'package:bound_mutation/bound_mutation.dart';
+import 'package:recipath/domain_service/backend/auth_service/auth_service_notifier.dart';
 import 'package:recipath/domain_service/backend/auth_service/auth_user.dart';
 import 'package:recipath/domain_service/syncing_service/syncing_service/syncing_service_notifier.dart';
-import 'package:recipath/domain_service/backend/auth_service/auth_service_notifier.dart';
 import 'package:recipath/widgets/providers/subscription/pro_notifier.dart';
 
 class AuthInput {

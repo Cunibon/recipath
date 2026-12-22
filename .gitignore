@@ -99,3 +99,5 @@ test/ai/tokens.local.json
 
 # Fetched by scripts/fdroid_prebuild.sh
 /third_party/sqlite/
+# Widget Preview related
+.widget_preview/

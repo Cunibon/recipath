@@ -1,9 +1,10 @@
 import 'package:file_picker/file_picker.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_riverpod/experimental/mutation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:recipath/application_constants.dart';
+import 'package:recipath/data/ai/ai_import_exception.dart';
 import 'package:recipath/helper/go_router_extension.dart';
 import 'package:recipath/l10n/app_localizations.dart';
 import 'package:recipath/widgets/navigation/default_navigation_title.dart';
@@ -11,7 +12,6 @@ import 'package:recipath/widgets/navigation/navigation_drawer_scaffold.dart';
 import 'package:recipath/widgets/providers/ai/ai_provider_notifier.dart';
 import 'package:recipath/widgets/screens/import_screen/dialogs/ai_url_dialog.dart';
 import 'package:recipath/widgets/screens/import_screen/import_routes.dart';
-import 'package:recipath/data/ai/ai_import_exception.dart';
 import 'package:recipath/widgets/screens/import_screen/mutation/ai_import_mutation.dart';
 import 'package:recipath/widgets/screens/recipe_screen/create_recipe_screen/dialogs/image_picker_dialog.dart';
 

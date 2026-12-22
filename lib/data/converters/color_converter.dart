@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ColorConverter extends JsonConverter<Color, int> {
   const ColorConverter();

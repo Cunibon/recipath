@@ -1,3 +1,5 @@
+import 'package:recipath/domain_service/backend/auth_service/auth_service_notifier.dart';
+import 'package:recipath/domain_service/backend/remote_store/remote_store_notifier.dart';
 import 'package:recipath/domain_service/syncing_service/repos/sync_repos/grocery_sync_repo.dart';
 import 'package:recipath/domain_service/syncing_service/repos/sync_repos/grocery_tag_sync_repo.dart';
 import 'package:recipath/domain_service/syncing_service/repos/sync_repos/ingredient_sync_repo.dart';
@@ -25,8 +27,6 @@ import 'package:recipath/repos/recipe_tag/full_recipe_tag_repo_notifier.dart';
 import 'package:recipath/repos/shopping/full_shopping_repo_notifier.dart';
 import 'package:recipath/repos/storage/full_storage_repo_notifier.dart';
 import 'package:recipath/repos/tag/full_tag_repo_notifier.dart';
-import 'package:recipath/domain_service/backend/auth_service/auth_service_notifier.dart';
-import 'package:recipath/domain_service/backend/remote_store/remote_store_notifier.dart';
 import 'package:recipath/widgets/providers/subscription/pro_notifier.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

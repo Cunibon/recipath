@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/experimental/mutation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:recipath/domain_service/syncing_service/syncing_service/syncing_service_notifier.dart';
-import 'package:recipath/domain_service/backend/auth_service/auth_user.dart';
-import 'package:recipath/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:recipath/domain_service/backend/auth_service/auth_service_notifier.dart';
+import 'package:recipath/domain_service/backend/auth_service/auth_user.dart';
+import 'package:recipath/domain_service/syncing_service/syncing_service/syncing_service_notifier.dart';
+import 'package:recipath/l10n/app_localizations.dart';
 import 'package:recipath/widgets/providers/subscription/pro_notifier.dart';
 
 class VerifyReset extends ConsumerStatefulWidget {

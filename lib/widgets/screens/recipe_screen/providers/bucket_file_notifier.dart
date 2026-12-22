@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:recipath/widgets/providers/backend/backend_config_notifier.dart';
 import 'package:recipath/domain_service/backend/remote_store/remote_store_notifier.dart';
+import 'package:recipath/widgets/providers/backend/backend_config_notifier.dart';
 import 'package:recipath/widgets/screens/recipe_screen/providers/local_file_notifier.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';

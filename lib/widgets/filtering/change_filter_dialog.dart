@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:recipath/data/tag_data/tag_data.dart';
-import 'package:recipath/widgets/filtering/filter_type_enum.dart';
 import 'package:recipath/l10n/app_localizations.dart';
+import 'package:recipath/widgets/filtering/filter_type_enum.dart';
 import 'package:recipath/widgets/filtering/quick_filter_button.dart';
 import 'package:recipath/widgets/filtering/quick_filter_data.dart';
 import 'package:recipath/widgets/tag/editable_tag_list.dart';

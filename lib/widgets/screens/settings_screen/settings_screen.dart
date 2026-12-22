@@ -2,12 +2,12 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:recipath/widgets/providers/backend/backend_config_notifier.dart';
+import 'package:recipath/domain_service/subscription_service/subscription_service_notifier.dart';
 import 'package:recipath/l10n/app_localizations.dart';
 import 'package:recipath/widgets/navigation/default_navigation_title.dart';
 import 'package:recipath/widgets/navigation/navigation_drawer_scaffold.dart';
 import 'package:recipath/widgets/providers/backend/auth_user_notifier.dart';
-import 'package:recipath/domain_service/subscription_service/subscription_service_notifier.dart';
+import 'package:recipath/widgets/providers/backend/backend_config_notifier.dart';
 import 'package:recipath/widgets/screens/settings_screen/appearance/dark_mode_toggle.dart';
 import 'package:recipath/widgets/screens/settings_screen/appearance/locale_picker.dart';
 import 'package:recipath/widgets/screens/settings_screen/appearance/material_you_toggle.dart';

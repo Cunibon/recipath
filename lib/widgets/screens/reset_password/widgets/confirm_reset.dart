@@ -1,11 +1,11 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/experimental/mutation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:recipath/common.dart';
+import 'package:recipath/domain_service/backend/auth_service/auth_service_notifier.dart';
 import 'package:recipath/l10n/app_localizations.dart';
 import 'package:recipath/root_routes.dart';
-import 'package:recipath/domain_service/backend/auth_service/auth_service_notifier.dart';
 
 class ConfirmReset extends ConsumerStatefulWidget {
   const ConfirmReset({required this.onConfirm, super.key});

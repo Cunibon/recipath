@@ -1,12 +1,12 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/experimental/mutation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:genkit/genkit.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:recipath/data/ai/ai_import_exception.dart';
 import 'package:recipath/data/ai_provider/ai_provider_data.dart';
 import 'package:recipath/data/ai_provider_enum.dart';
 import 'package:recipath/l10n/app_localizations.dart';
 import 'package:recipath/widgets/providers/ai/ai_model_notifier.dart';
-import 'package:recipath/data/ai/ai_import_exception.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 final _handshake = Mutation<GenerateResult>();

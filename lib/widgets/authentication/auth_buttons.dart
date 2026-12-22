@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:recipath/domain_service/subscription_service/subscription_service_notifier.dart';
 import 'package:recipath/l10n/app_localizations.dart';
 import 'package:recipath/widgets/authentication/auth_mutation.dart';
 import 'package:recipath/widgets/authentication/dialogs/auth_dialog.dart';
 import 'package:recipath/widgets/authentication/dialogs/logout_dialog.dart';
 import 'package:recipath/widgets/authentication/reset_state_action.dart';
 import 'package:recipath/widgets/generic/cached_async_value_wrapper.dart';
-import 'package:recipath/widgets/providers/subscription/pro_notifier.dart';
-import 'package:recipath/domain_service/subscription_service/subscription_service_notifier.dart';
 import 'package:recipath/widgets/providers/backend/auth_user_notifier.dart';
+import 'package:recipath/widgets/providers/subscription/pro_notifier.dart';
 
 class AuthButtons extends ConsumerWidget {
   const AuthButtons({super.key});

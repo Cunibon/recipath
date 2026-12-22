@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:recipath/widgets/providers/double_number_format_notifier.dart';
 
 class DoubleInputField extends ConsumerWidget {
