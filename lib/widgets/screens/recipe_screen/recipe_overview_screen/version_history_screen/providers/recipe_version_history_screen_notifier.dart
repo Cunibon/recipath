@@ -1,8 +1,8 @@
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:recipath/data/recipe_data/recipe_data.dart';
-import 'package:recipath/repos/recipe/full_recipe_repo_notifier.dart';
-import 'package:recipath/widgets/screens/grocery_screen/providers/grocery_notifier.dart';
 import 'package:recipath/data/recipe_data/recipe_data_diff.dart';
+import 'package:recipath/repos/grocery/full_grocery_repo_notifier.dart';
+import 'package:recipath/repos/recipe/full_recipe_repo_notifier.dart';
 import 'package:recipath/widgets/screens/recipe_screen/recipe_overview_screen/version_history_screen/data/recipe_version_data.dart';
 import 'package:recipath/widgets/screens/recipe_screen/recipe_overview_screen/version_history_screen/data/recipe_version_history_screen_data.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -35,7 +35,7 @@ Future<RecipeVersionHistoryScreenData> recipeVersionHistoryScreenNotifier(
       ),
   ];
 
-  final groceryMap = await ref.watch(groceryProvider.future);
+  final groceryMap = await ref.watch(fullGroceryRepoProvider).get();
 
   return RecipeVersionHistoryScreenData(
     versions: versions.lock,

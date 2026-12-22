@@ -69,7 +69,7 @@ final class RecipeItemShoppingScreenNotifierProvider
 }
 
 String _$recipeItemShoppingScreenNotifierHash() =>
-    r'f4534ee6079130fc061e6fb3905f8b21e7325eaa';
+    r'dbc99c078d196d7a7d94d3807ba164217da8b7bb';
 
 final class RecipeItemShoppingScreenNotifierFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<HistoryScreenData>, String> {

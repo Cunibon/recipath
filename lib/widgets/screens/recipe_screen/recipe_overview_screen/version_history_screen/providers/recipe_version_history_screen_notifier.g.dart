@@ -70,7 +70,7 @@ final class RecipeVersionHistoryScreenNotifierProvider
 }
 
 String _$recipeVersionHistoryScreenNotifierHash() =>
-    r'2e8cb951434784445e113d8e8faba6b9bd08f850';
+    r'47bf34b7b1602adab42619cfe5d26ef007a6f1e4';
 
 final class RecipeVersionHistoryScreenNotifierFamily extends $Family
     with

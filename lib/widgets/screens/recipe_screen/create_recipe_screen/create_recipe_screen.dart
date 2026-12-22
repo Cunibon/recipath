@@ -1,7 +1,7 @@
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:random_string/random_string.dart';
 import 'package:recipath/application/recipe_modifier/recipe_modifier_notifier.dart';
 import 'package:recipath/data/recipe_data/recipe_data.dart';
@@ -12,8 +12,8 @@ import 'package:recipath/widgets/generic/dialogs/delete_confirmation_dialog.dart
 import 'package:recipath/widgets/generic/unsaved_changes_scope.dart';
 import 'package:recipath/widgets/screens/recipe_screen/create_recipe_screen/add_image_widget.dart';
 import 'package:recipath/widgets/screens/recipe_screen/create_recipe_screen/providers/save_recipe_mutation.dart';
-import 'package:recipath/widgets/screens/recipe_screen/dialogs/make_copy_dialog.dart';
 import 'package:recipath/widgets/screens/recipe_screen/create_recipe_screen/recipe_step_view.dart';
+import 'package:recipath/widgets/screens/recipe_screen/dialogs/make_copy_dialog.dart';
 import 'package:recipath/widgets/screens/recipe_screen/providers/recipe_notifier.dart';
 import 'package:recipath/widgets/screens/recipe_screen/providers/save_recipe_copy_mutation.dart';
 

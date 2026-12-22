@@ -49,4 +49,4 @@ final class RecipeShoppingScreenNotifierProvider
 }
 
 String _$recipeShoppingScreenNotifierHash() =>
-    r'7fb270a4b7df1c2d101986708180419bd8f2868c';
+    r'338e327035a5005742b5f101616ae5e5e0c48a82';

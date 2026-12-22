@@ -49,4 +49,4 @@ final class RecipeHistoryScreenNotifierProvider
 }
 
 String _$recipeHistoryScreenNotifierHash() =>
-    r'f2f127a18d908e5928fc58152f12bb4d1556f1d3';
+    r'6179bff89a4462357c750f22c04579e2f26a6a62';
